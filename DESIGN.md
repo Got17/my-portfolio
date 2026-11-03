@@ -6,11 +6,11 @@ This document specifies the design tokens, layout grids, color palettes, and res
 
 ## 1. Typography
 
-The design system uses a hybrid sans-serif approach to combine premium geometric display traits with clean readability.
+The design system uses Inter for both headings and body copy, keeping the editorial profile consistent and readable.
 
-*   **Display / Headings Font**: `Outfit` (sans-serif, via `--font-heading`)
+*   **Display / Headings Font**: `Inter` (sans-serif, via `--font-heading`)
 *   **Body Copy Font**: `Inter` (sans-serif, via `--font-body`)
-*   **Monospace Font**: `Fira Code` (monospace, via `--font-mono`)
+*   **Monospace Font**: system monospace stack (`--font-mono`)
 
 ### Typographic Scale (Major Third 1.25 Ratio)
 
@@ -41,7 +41,7 @@ All font sizes are relative to the browser default of `16px` (`1rem`).
 
 Colors are defined using raw HSL value tokens to allow native opacity changes (e.g. `hsla(var(--accent-hsl), 0.5)`).
 
-### Light Theme (Default)
+### Light Theme Override
 
 *   **Primary Background**: `hsl(0, 0%, 98%)` (via `--bg-primary-hsl`)
 *   **Secondary Background**: `hsl(0, 0%, 100%)` (via `--bg-secondary-hsl`)
@@ -53,7 +53,7 @@ Colors are defined using raw HSL value tokens to allow native opacity changes (e
 *   **Border Color**: `hsl(240, 5.9%, 90%)` (via `--border-color-hsl`)
 *   **Border Glass**: `hsl(240, 5.9%, 93%)` (via `--border-glass-hsl`)
 
-### Dark Theme Override
+### Dark Theme (Default)
 
 *   **Primary Background**: `hsl(240, 10%, 4%)` (Charcoal Black)
 *   **Secondary Background**: `hsl(240, 5.9%, 10%)` (Dark Grey Card)
@@ -65,9 +65,9 @@ Colors are defined using raw HSL value tokens to allow native opacity changes (e
 
 ---
 
-## 3. Spacing Scale (8pt Grid)
+## 3. Spacing Scale (4px Base with 8px Rhythm)
 
-To enforce vertical rhythm, margins, paddings, and flex/grid gaps must strictly adhere to the following scale.
+Margins, padding, and flex/grid gaps use the following 4px-based scale, with 8px as the common rhythm.
 
 | Token | Rem Value | Equivalent Pixel Value |
 | :--- | :--- | :--- |
@@ -92,20 +92,20 @@ Standard rules for card styling and backdrop filters. To apply, use the `.glass-
 *   **Card Opacity**: `0.85`
 *   **Border Radius**:
     *   `--radius-sm`: `6px` (Pills, small tags)
-    *   `--radius-md`: `12px` (Buttons, inputs, text areas)
-    *   `--radius-lg`: `20px` (Feature cards, modal overlays)
+    *   `--radius-md`: `10px` (Buttons, inputs, text areas)
+    *   `--radius-lg`: `16px` (Feature cards, modal overlays)
     *   `--radius-full`: `9999px` (Avatars, toggle switches)
 
 ---
 
 ## 5. Responsive Breakpoints
 
-Mobile-first responsive media queries without gaps:
+The desktop-first styles use targeted max-width overrides for compact layouts:
 
-*   **Mobile Only**: `@media (max-width: 767px)`
-*   **Tablet Portrait/Landscape**: `@media (min-width: 768px) and (max-width: 1023px)`
-*   **Desktop & Up**: `@media (min-width: 1024px)`
-*   **Large Desktop**: `@media (min-width: 1280px)`
+*   **Narrow layouts**: `@media (max-width: 968px)`
+*   **Section and grid layouts**: `@media (max-width: 768px)`
+*   **Mobile navigation**: `@media (max-width: 767px)`
+*   **Compact spacing and controls**: `@media (max-width: 480px)`
 
 ---
 
@@ -123,7 +123,7 @@ Consistent curves and durations for hover effects, active taps, and modal entrie
 
 ## 7. Layout Grids & Containers
 
-*   **Page Containers**: Wrapped in `.container` with max-width `var(--container-xl)` (`1280px`) and lateral padding of `var(--space-6)`.
+*   **Page Containers**: Wrapped in `.container` with max-width `var(--container-xl)` (`1160px`) and lateral padding of `var(--space-6)` (`24px`), reduced to `var(--space-4)` (`16px`) at `480px` and below.
 *   **Grid Systems**: Standard CSS Grids (e.g. 12-column layout or flex row/col) must use spacing tokens for gaps:
     *   Primary grids: `gap: var(--space-6);` (standard grid items)
     *   Dense grids: `gap: var(--space-4);` (mini timelines or filter tags)

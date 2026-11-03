@@ -26,6 +26,7 @@ export const Header: React.FC = () => {
   };
 
   const closeMobileMenu = () => {
+    if (!isMobileMenuOpen) return;
     setIsMobileMenuOpen(false);
     menuToggleRef.current?.focus();
   };
@@ -43,11 +44,14 @@ export const Header: React.FC = () => {
   // Escape key closes drawer
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeMobileMenu();
+      if (e.key === 'Escape' && isMobileMenuOpen) {
+        setIsMobileMenuOpen(false);
+        menuToggleRef.current?.focus();
+      }
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [isMobileMenuOpen]);
 
   const handleNavLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();

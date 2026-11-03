@@ -1,45 +1,46 @@
 import React from 'react';
 import { Header } from './layout/Header';
 import { Footer } from './layout/Footer';
-import { ProjectCard } from './components/ProjectCard';
+import { ProjectCard, type ProjectCardAction } from './components/ProjectCard';
 import { TimelineItem } from './components/TimelineItem';
 import './styles/App.css';
 
-import laoFinstatLogo from './assets/lao-finstat.png';
-import budapestGatewayLogo from './assets/budapest-gateway.png';
-import websharperCodeReviewLogo from './assets/websharper-code-review.png';
-
 interface Project {
   title: string;
+  status: string;
   description: string;
   tags: string[];
-  liveUrl?: string;
-  githubUrl?: string;
-  imageUrl?: string;
+  actions: ProjectCardAction[];
 }
 
 const PROJECTS_DATA: Project[] = [
   {
     title: 'Budapest Gateway Platform',
-    description: 'A fullstack customer visa and residency management platform for Hungary. Features client portal onboarding checklists, dynamic case lifecycles, custom document validation streams, and an Admin hub.',
-    tags: ['Next.js', 'NestJS', 'Prisma', 'PostgreSQL', 'Sentry', 'Playwright'],
-    liveUrl: 'https://www.budapestgateway.com/',
-    imageUrl: budapestGatewayLogo,
+    status: 'Public website',
+    description: 'A Hungary-based immigration and business services website with a client portal for file sharing and progress updates.',
+    tags: [],
+    actions: [
+      { label: 'Visit website', url: 'https://www.budapestgateway.com/', variant: 'primary' },
+    ],
   },
   {
     title: 'Lao Financial Statements Automation',
-    description: 'A secure document processing engine (lao-finstat) that automates financial statement creation by scanning Excel Trial Balance sheets and generating formatted Word templates using cookie token-pair auth and CSRF protection.',
-    tags: ['FastAPI', 'Python', 'Next.js', 'PostgreSQL', 'Docker', 'CSRF Auth'],
-    liveUrl: 'https://app.pvs-laos.com/login?from=%2F',
-    imageUrl: laoFinstatLogo,
+    status: 'Private application',
+    description: 'An application for financial statement automation. Access requires sign-in, so this link opens the sign-in page rather than a public demo.',
+    tags: [],
+    actions: [
+      { label: 'Sign-in page', url: 'https://app.pvs-laos.com/login?from=%2F', variant: 'primary' },
+    ],
   },
   {
     title: 'WebSharper Code Review',
-    description: "Offline AI code review VS Code extension for F# and WebSharper. Uses Ollama for local LLM inference, RAG over bundled references, and a shadow Git repo to snapshot accepted suggestions without touching the user's repo.",
-    tags: ['TypeScript', 'VS Code API', 'Ollama', 'F#', 'WebSharper', 'RAG'],
-    liveUrl: 'https://marketplace.visualstudio.com/items?itemName=souvanxay.ws-code-review',
-    githubUrl: 'https://github.com/Got17/ai-code-review-vscode',
-    imageUrl: websharperCodeReviewLogo,
+    status: 'Published extension',
+    description: 'An offline code-review extension for F# and WebSharper that runs local Ollama models. It streams suggestions as diffs, can use bundled references, and can snapshot accepted changes in a separate Shadow Git history. Developed as a B.Sc. thesis project and published on the VS Code Marketplace.',
+    tags: ['F#', 'WebSharper', 'VS Code', 'Ollama'],
+    actions: [
+      { label: 'Marketplace', url: 'https://marketplace.visualstudio.com/items?itemName=souvanxay.ws-code-review', variant: 'primary' },
+      { label: 'Source code', url: 'https://github.com/Got17/ai-code-review-vscode', variant: 'outline' },
+    ],
   },
 ];
 
@@ -161,20 +162,20 @@ const App: React.FC = () => {
 
         <section id="projects" className="projects-section section-padding">
           <div className="container">
-            <h2 className="section-title text-center">Featured Projects</h2>
+            <h2 className="section-title text-center">Selected Projects</h2>
             <p className="section-subtitle text-center">
-              A selection of recent projects demonstrating technical proficiency and visual excellence.
+              Public links show each project's context; the private application links to its sign-in page, not a demo.
             </p>
             <div className="projects-grid">
-              {PROJECTS_DATA.map((project) => (
+              {PROJECTS_DATA.map((project, index) => (
                 <ProjectCard
                   key={project.title}
                   title={project.title}
+                  number={String(index + 1).padStart(2, '0')}
+                  status={project.status}
                   description={project.description}
                   tags={project.tags}
-                  liveUrl={project.liveUrl}
-                  githubUrl={project.githubUrl}
-                  imageUrl={project.imageUrl}
+                  actions={project.actions}
                 />
               ))}
             </div>

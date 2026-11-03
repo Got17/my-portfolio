@@ -1,46 +1,39 @@
 import React from 'react';
 import { Card } from './Card';
-import { Button } from './Button';
+
+export interface ProjectCardAction {
+  label: string;
+  url: string;
+  variant: 'primary' | 'outline';
+}
 
 export interface ProjectCardProps {
   title: string;
+  number: string;
+  status: string;
   description: string;
   tags: string[];
-  imageUrl?: string;
-  githubUrl?: string;
-  liveUrl?: string;
+  actions: ProjectCardAction[];
   className?: string;
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
   title,
+  number,
+  status,
   description,
   tags,
-  imageUrl,
-  githubUrl,
-  liveUrl,
+  actions,
   className = '',
 }) => {
-  const cardUrl = liveUrl ?? githubUrl;
-
   return (
-    <a
-      href={cardUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`project-card-link ${!cardUrl ? 'project-card-link--disabled' : ''}`}
-    >
-      <Card className={`project-card glass-panel ${className}`}>
-        {imageUrl ? (
-          <div className="project-card-image-wrapper">
-            <img src={imageUrl} alt={title} className="project-card-image" />
-          </div>
-        ) : (
-          <div className="project-card-image-placeholder">
-            <span>💻</span>
-          </div>
-        )}
+    <article className={`project-card-item ${className}`}>
+      <Card className="project-card glass-panel">
+        <div className="project-card-visual" aria-hidden="true">
+          <span>{number}</span>
+        </div>
         <div className="project-card-content">
+          <p className="project-card-status">{status}</p>
           <h3 className="project-card-title">{title}</h3>
           <p className="project-card-description">{description}</p>
           
@@ -55,28 +48,22 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           )}
 
           <div className="project-card-actions">
-            {liveUrl && (
-              <Button
-                variant="primary"
-                onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(liveUrl, '_blank', 'noopener,noreferrer'); }}
-                className="project-card-btn"
+            {actions.map((action) => (
+              <a
+                key={action.url}
+                className={`btn btn-${action.variant} project-card-btn`}
+                href={action.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${action.label} for ${title} (opens in a new tab)`}
               >
-                Demo
-              </Button>
-            )}
-            {githubUrl && (
-              <Button
-                variant="outline"
-                onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(githubUrl, '_blank', 'noopener,noreferrer'); }}
-                className="project-card-btn"
-              >
-                GitHub
-              </Button>
-            )}
+                {action.label}
+              </a>
+            ))}
           </div>
         </div>
       </Card>
-    </a>
+    </article>
   );
 };
 export default ProjectCard;

@@ -57,7 +57,7 @@ const EXPERIENCE_DATA: Experience[] = [
     title: 'Backend Developer Officer',
     company: 'AIF Group · Laos',
     description: 'Develop backend APIs and database-backed workflows for enterprise applications, including transaction handling, authentication, authorization, and service integration. Also support infrastructure troubleshooting and integration work.',
-    tags: ['TypeScript', 'NestJS', 'Sequelize', 'Go', 'PostgreSQL', 'Redis'],
+    tags: ['TypeScript', 'NestJS', 'Sequelize', 'PostgreSQL', 'Redis'],
   },
   {
     year: 'August 2024 - December 2025',

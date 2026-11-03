@@ -53,14 +53,10 @@ export const Header: React.FC = () => {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isMobileMenuOpen]);
 
-  const handleNavLinkClick = () => {
-    closeMobileMenu();
-  };
-
   return (
     <header className={`navbar ${isScrolled ? 'navbar-scrolled' : ''}`}>
       <div className="container navbar-container">
-        <a href="#home" className="nav-logo" onClick={handleNavLinkClick}>
+        <a href="#home" className="nav-logo" onClick={closeMobileMenu}>
           <span>Souvanxay</span>
         </a>
 
@@ -92,19 +88,19 @@ export const Header: React.FC = () => {
         <nav id="site-navigation" aria-label="Main navigation" className={`nav-menu ${isMobileMenuOpen ? 'nav-menu-open' : ''}`}>
           <ul className="nav-links">
             <li>
-              <a href="#focus" className="nav-link" onClick={handleNavLinkClick}>Focus</a>
+              <a href="#focus" className="nav-link" onClick={closeMobileMenu}>Focus</a>
             </li>
             <li>
-              <a href="#projects" className="nav-link" onClick={handleNavLinkClick}>Projects</a>
+              <a href="#projects" className="nav-link" onClick={closeMobileMenu}>Projects</a>
             </li>
             <li>
-              <a href="#experience" className="nav-link" onClick={handleNavLinkClick}>Experience</a>
+              <a href="#experience" className="nav-link" onClick={closeMobileMenu}>Experience</a>
             </li>
             <li>
-              <a href="#education" className="nav-link" onClick={handleNavLinkClick}>Education</a>
+              <a href="#education" className="nav-link" onClick={closeMobileMenu}>Education</a>
             </li>
             <li>
-              <a href="#contact" className="nav-link" onClick={handleNavLinkClick}>Contact</a>
+              <a href="#contact" className="nav-link" onClick={closeMobileMenu}>Contact</a>
             </li>
             <li className="theme-toggle-container">
               <button

@@ -53,27 +53,14 @@ export const Header: React.FC = () => {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isMobileMenuOpen]);
 
-  const handleNavLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
-    e.preventDefault();
+  const handleNavLinkClick = () => {
     closeMobileMenu();
-    
-    const targetElement = document.getElementById(targetId);
-    if (targetElement) {
-      const headerOffset = isScrolled ? 64 : 80;
-      const elementPosition = targetElement.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.scrollY - headerOffset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
   };
 
   return (
     <header className={`navbar ${isScrolled ? 'navbar-scrolled' : ''}`}>
       <div className="container navbar-container">
-        <a href="#home" className="nav-logo" onClick={(e) => handleNavLinkClick(e, 'home')}>
+        <a href="#home" className="nav-logo" onClick={handleNavLinkClick}>
           <span>Souvanxay</span>
         </a>
 
@@ -105,19 +92,19 @@ export const Header: React.FC = () => {
         <nav id="site-navigation" aria-label="Main navigation" className={`nav-menu ${isMobileMenuOpen ? 'nav-menu-open' : ''}`}>
           <ul className="nav-links">
             <li>
-              <a href="#focus" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'focus')}>Focus</a>
+              <a href="#focus" className="nav-link" onClick={handleNavLinkClick}>Focus</a>
             </li>
             <li>
-              <a href="#projects" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'projects')}>Projects</a>
+              <a href="#projects" className="nav-link" onClick={handleNavLinkClick}>Projects</a>
             </li>
             <li>
-              <a href="#experience" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'experience')}>Experience</a>
+              <a href="#experience" className="nav-link" onClick={handleNavLinkClick}>Experience</a>
             </li>
             <li>
-              <a href="#education" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'education')}>Education</a>
+              <a href="#education" className="nav-link" onClick={handleNavLinkClick}>Education</a>
             </li>
             <li>
-              <a href="#contact" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'contact')}>Contact</a>
+              <a href="#contact" className="nav-link" onClick={handleNavLinkClick}>Contact</a>
             </li>
             <li className="theme-toggle-container">
               <button

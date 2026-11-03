@@ -10,8 +10,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
   font-size: 16px;
+  scroll-padding-top: var(--space-20);
 }
 
 body {
@@ -111,6 +111,17 @@ code {
 
 .animate-slide-up {
   animation: slideUp var(--transition-slow) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Glow and gradient borders */

@@ -93,16 +93,6 @@ const ENGINEERING_FOCUS = [
 ];
 
 const App: React.FC = () => {
-  const handleScrollTo = (targetId: string) => {
-    const targetElement = document.getElementById(targetId);
-    if (!targetElement) return;
-
-    const headerOffset = window.scrollY > 20 ? 64 : 80;
-    const offsetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerOffset;
-
-    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-  };
-
   return (
     <div className="app-shell">
       <Header />
@@ -122,7 +112,7 @@ const App: React.FC = () => {
                 Also worked with <span>F#/.NET</span>, SQL Server, Linux, Nginx, and Docker.
               </p>
               <div className="hero-cta">
-                <a className="btn btn-primary" href="#projects" onClick={(event) => { event.preventDefault(); handleScrollTo('projects'); }}>
+                <a className="btn btn-primary" href="#projects">
                   Explore Projects
                 </a>
                 <a className="btn btn-outline" href="/Souvanxay-Luangsouvannavong-CV.pdf" download>

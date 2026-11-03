@@ -1,4 +1,4 @@
-# Design System Spec (Minimalist & Clean - Variant B)
+# Design System Spec (Charcoal & Coral Orange)
 
 This document specifies the design tokens, layout grids, color palettes, and responsive breakpoints for the my-portfolio codebase. All styles are implemented as root custom properties in [src/styles/variables.css](src/styles/variables.css).
 
@@ -37,7 +37,7 @@ All font sizes are relative to the browser default of `16px` (`1rem`).
 
 ---
 
-## 2. Color Palette (Minimalist & Clean Theme)
+## 2. Color Palette (Charcoal & Coral Orange)
 
 Colors are defined using raw HSL value tokens to allow native opacity changes (e.g. `hsla(var(--accent-hsl), 0.5)`).
 

@@ -124,6 +124,4 @@ Consistent curves and durations for hover effects, active taps, and modal entrie
 ## 7. Layout Grids & Containers
 
 *   **Page Containers**: Wrapped in `.container` with max-width `var(--container-xl)` (`1160px`) and lateral padding of `var(--space-6)` (`24px`), reduced to `var(--space-4)` (`16px`) at `480px` and below.
-*   **Grid Systems**: Standard CSS Grids (e.g. 12-column layout or flex row/col) must use spacing tokens for gaps:
-    *   Primary grids: `gap: var(--space-6);` (standard grid items)
-    *   Dense grids: `gap: var(--space-4);` (mini timelines or filter tags)
+*   **Grid Systems**: Use spacing tokens for grid and flex gaps. The project-card grid uses `--space-6`; wider hero, focus, and contact layouts use `--space-12` or `--space-16`. Dense component groups use smaller tokens such as `--space-2` through `--space-4`.

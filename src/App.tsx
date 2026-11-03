@@ -1,9 +1,14 @@
 import React from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLenis } from 'lenis/react';
 import { Header } from './layout/Header';
 import { Footer } from './layout/Footer';
 import { ProjectCard, type ProjectCardAction } from './components/ProjectCard';
 import { TimelineItem } from './components/TimelineItem';
 import './styles/App.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface Project {
   title: string;
@@ -93,11 +98,47 @@ const ENGINEERING_FOCUS = [
 ];
 
 const App: React.FC = () => {
+  const mainRef = React.useRef<HTMLElement>(null);
+  const lenis = useLenis();
+
+  React.useLayoutEffect(() => {
+    const main = mainRef.current;
+    if (!main) return;
+
+    const motion = gsap.matchMedia(main);
+
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+      const stopLenisSync = lenis?.on('scroll', () => ScrollTrigger.update());
+
+      gsap.utils.toArray<HTMLElement>('.scroll-reveal', main).forEach((element) => {
+        gsap.fromTo(
+          element,
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: element,
+              start: 'top 85%',
+              toggleActions: 'play none none reverse',
+            },
+          },
+        );
+      });
+
+      return () => stopLenisSync?.();
+    });
+
+    return () => motion.revert();
+  }, [lenis]);
+
   return (
     <div className="app-shell">
       <Header />
 
-      <main className="main-content">
+      <main ref={mainRef} className="main-content">
         <section id="home" className="hero-section">
           <div className="container hero-grid">
             <div className="hero-content animate-slide-up">
@@ -129,7 +170,7 @@ const App: React.FC = () => {
 
         <section id="focus" className="focus-section section-padding">
           <div className="container">
-            <div className="section-heading">
+            <div className="section-heading scroll-reveal">
               <p className="section-kicker">How I work</p>
               <h2 className="section-title">Engineering Focus</h2>
               <p className="section-subtitle">
@@ -138,7 +179,7 @@ const App: React.FC = () => {
             </div>
             <div className="focus-grid">
               {ENGINEERING_FOCUS.map((area) => (
-                <article className="focus-item" key={area.number}>
+                <article className="focus-item scroll-reveal" key={area.number}>
                   <span className="focus-number" aria-hidden="true">{area.number}</span>
                   <div>
                     <h3>{area.title}</h3>
@@ -152,8 +193,8 @@ const App: React.FC = () => {
 
         <section id="projects" className="projects-section section-padding">
           <div className="container">
-            <h2 className="section-title text-center">Selected Projects</h2>
-            <p className="section-subtitle text-center">
+            <h2 className="section-title text-center scroll-reveal">Selected Projects</h2>
+            <p className="section-subtitle text-center scroll-reveal">
               Public links show each project's context; the private application links to its sign-in page, not a demo.
             </p>
             <div className="projects-grid">
@@ -166,6 +207,7 @@ const App: React.FC = () => {
                   description={project.description}
                   tags={project.tags}
                   actions={project.actions}
+                  className="scroll-reveal"
                 />
               ))}
             </div>
@@ -174,7 +216,7 @@ const App: React.FC = () => {
 
         <section id="experience" className="experience-section section-padding">
           <div className="container">
-            <div className="section-heading">
+            <div className="section-heading scroll-reveal">
               <p className="section-kicker">Selected experience</p>
               <h2 className="section-title">Experience</h2>
             </div>
@@ -187,6 +229,7 @@ const App: React.FC = () => {
                   company={experience.company}
                   description={experience.description}
                   tags={experience.tags}
+                  className="scroll-reveal"
                 />
               ))}
             </div>
@@ -195,11 +238,11 @@ const App: React.FC = () => {
 
         <section id="education" className="education-section section-padding">
           <div className="container">
-            <div className="section-heading">
+            <div className="section-heading scroll-reveal">
               <p className="section-kicker">Education & recognition</p>
               <h2 className="section-title">Education</h2>
             </div>
-            <div className="education-entry">
+            <div className="education-entry scroll-reveal">
               <p className="education-dates">September 2022 - January 2026</p>
               <div>
                 <h3>Bachelor of Computer Engineering</h3>
@@ -207,7 +250,7 @@ const App: React.FC = () => {
                 <p className="education-honors">Graduated with honors</p>
               </div>
             </div>
-            <div className="recognition-entry">
+            <div className="recognition-entry scroll-reveal">
               <p className="section-kicker">Recognition</p>
               <p><strong>First place</strong> at a TDK research competition for the WebSharper Code Review thesis project.</p>
             </div>
@@ -216,11 +259,11 @@ const App: React.FC = () => {
 
         <section id="contact" className="contact-section section-padding">
           <div className="container contact-layout">
-            <div>
+            <div className="scroll-reveal">
               <p className="section-kicker">Contact</p>
               <h2 className="section-title">Let’s talk about backend engineering.</h2>
             </div>
-            <div className="contact-details">
+            <div className="contact-details scroll-reveal">
               <a className="contact-email" href="mailto:souvanxay38@gmail.com">souvanxay38@gmail.com</a>
               <div className="contact-actions">
                 <a className="text-link" href="https://www.linkedin.com/in/souvanxay-luangsouvannavong/" target="_blank" rel="noopener noreferrer">LinkedIn</a>

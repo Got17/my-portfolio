@@ -116,6 +116,8 @@ Consistent curves and durations for hover effects, active taps, and modal entrie
 *   **Snappy hover**: `0.15s ease` (`--transition-fast`)
 *   **Smooth change**: `0.3s cubic-bezier(0.4, 0, 0.2, 1)` (`--transition-normal`)
 *   **Modal/slow movement**: `0.5s cubic-bezier(0.4, 0, 0.2, 1)` (`--transition-slow`)
+*   **Scroll reveals**: Below-the-fold headings and content use a short opacity and upward-motion reveal through GSAP ScrollTrigger. Triggers begin when the element reaches 85% of the viewport and reverse when scrolling back above it. Lenis remains responsible for wheel momentum; its scroll events update ScrollTrigger.
+*   **Accessibility**: Scroll-reveal styles are applied only when JavaScript runs and the user has not requested reduced motion. Reduced-motion users see content without reveal movement, and keyboard-focused content stays visually visible.
 
 ---
 

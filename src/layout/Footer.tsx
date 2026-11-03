@@ -6,7 +6,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="footer">
       <div className="container footer-content">
-        <div className="footer-logo">⚡ Souvanxay</div>
+        <div className="footer-logo">Souvanxay Luangsouvannavong</div>
         <ul className="footer-socials">
           <li>
             <a

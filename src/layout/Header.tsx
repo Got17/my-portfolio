@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { useTheme } from '../hooks/useTheme';
 
 export const Header: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
 
   // Monitor scroll position to apply dynamic backdrop styling
   useEffect(() => {
@@ -26,6 +27,7 @@ export const Header: React.FC = () => {
 
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
+    menuToggleRef.current?.focus();
   };
 
   // Lock body scroll when drawer open
@@ -67,17 +69,19 @@ export const Header: React.FC = () => {
   return (
     <header className={`navbar ${isScrolled ? 'navbar-scrolled' : ''}`}>
       <div className="container navbar-container">
-        <a href="/" className="nav-logo" onClick={(e) => handleNavLinkClick(e, 'home')}>
-          <span>⚡</span>
+        <a href="#home" className="nav-logo" onClick={(e) => handleNavLinkClick(e, 'home')}>
           <span>Souvanxay</span>
         </a>
 
         {/* Mobile Navigation Toggle Button */}
         <button
+          ref={menuToggleRef}
           className={`nav-toggle ${isMobileMenuOpen ? 'nav-toggle-active' : ''}`}
           onClick={toggleMobileMenu}
-          aria-label="Toggle Navigation Menu"
+          aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-controls="site-navigation"
           aria-expanded={isMobileMenuOpen}
+          type="button"
         >
           <span className="hamburger-line"></span>
           <span className="hamburger-line"></span>
@@ -94,10 +98,10 @@ export const Header: React.FC = () => {
         )}
 
         {/* Navigation links & Drawer */}
-        <nav className={`nav-menu ${isMobileMenuOpen ? 'nav-menu-open' : ''}`}>
+        <nav id="site-navigation" aria-label="Main navigation" className={`nav-menu ${isMobileMenuOpen ? 'nav-menu-open' : ''}`}>
           <ul className="nav-links">
             <li>
-              <a href="#about" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'about')}>About</a>
+              <a href="#focus" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'focus')}>Focus</a>
             </li>
             <li>
               <a href="#projects" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'projects')}>Projects</a>
@@ -106,14 +110,18 @@ export const Header: React.FC = () => {
               <a href="#experience" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'experience')}>Experience</a>
             </li>
             <li>
+              <a href="#education" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'education')}>Education</a>
+            </li>
+            <li>
               <a href="#contact" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'contact')}>Contact</a>
             </li>
             <li className="theme-toggle-container">
               <button
                 className="theme-toggle"
                 onClick={toggleTheme}
-                aria-label="Toggle Theme"
-                title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+                aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+                aria-pressed={theme === 'dark'}
+                type="button"
               >
                 {theme === 'light' ? (
                   <svg

@@ -1,7 +1,8 @@
 # Portfolio baseline audit
 
-**Observed:** 2026-11-03  
-**Scope:** Current repository, rendered public portfolio, supplied Master CV, and the three linked project pages.  
+**Observed:** 2026-11-03
+
+**Scope:** Current repository, rendered public portfolio, supplied Master CV, and the three linked project pages.
 **Result:** Baseline recorded for GitHub issue #1. This audit makes no application changes.
 
 ## Current application and delivery
